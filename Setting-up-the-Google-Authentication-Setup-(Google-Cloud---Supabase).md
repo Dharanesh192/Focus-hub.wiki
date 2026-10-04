@@ -1,4 +1,4 @@
-<html><head></head><body><h1>Google Auth Setup (Google Cloud + Supabase)</h1>
+<html><head></head><body>
 
 ## How the login flow works
 

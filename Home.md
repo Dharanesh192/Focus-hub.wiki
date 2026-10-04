@@ -1,1 +1,10 @@
-Welcome to the Focus-hub wiki!
+# Focus Hub Wiki
+ 
+Focus Hub is an offline-first task manager built with **Flutter Web (PWA)**, **Sembast** (local storage in the browser's IndexedDB) and **Supabase** (PostgreSQL + Auth + Realtime).
+
+## Prerequisites
+ 
+- A free [Supabase](https://supabase.com) account
+- A Google account with access to [Google Cloud Console](https://console.cloud.google.com)
+- Flutter SDK installed, and the repo cloned
+- Your deployed URL (for example the Vercel URL) and `http://localhost:<port>` for local testing

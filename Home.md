@@ -1,4 +1,4 @@
-# Focus Hub Wiki
+## Focus Hub Wiki
  
 Focus Hub is an offline-first task manager built with **Flutter Web (PWA)**, **Sembast** (local storage in the browser's IndexedDB) and **Supabase** (PostgreSQL + Auth + Realtime).
 

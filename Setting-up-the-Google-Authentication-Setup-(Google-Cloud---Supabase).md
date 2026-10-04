@@ -1,23 +1,27 @@
 <html><head></head><body>
 
 ## How the login flow works
-
-```
-1. App calls supabase.auth.signInWithOAuth(google, redirectTo: <your app URL>)
-2. Browser goes to Supabase  →  Supabase redirects to Google's consent screen
-3. User approves  →  Google redirects to  https://<PROJECT_REF>.supabase.co/auth/v1/callback
-4. Supabase creates/updates the user and issues a session (JWT)
-5. Supabase redirects back to your redirectTo URL
-6. supabase_flutter reads the session from the URL → onAuthStateChange fires
-```
-
-Three different URLs are involved. Mixing them up is the number one cause of login errors:
-
-| URL | Where it is configured | Purpose |
-|-----|------------------------|---------|
-| Supabase callback `https://<PROJECT_REF>.supabase.co/auth/v1/callback` | **Google Cloud** → Authorized redirect URIs | Google sends the user here after approval |
-| Your app URL (for example `https://your-app.vercel.app`) | **Google Cloud** → Authorized JavaScript origins | Which website origin may start the flow |
-| `redirectTo` URL(s) | **Supabase** → Authentication → URL Configuration → Redirect URLs | Where Supabase may send the user back to (allow-list) |
+ 
+Supabase collects the user's details **during the login itself**, on Supabase's server, after the user approves on Google's screen. The Flutter app never talks to Google directly.
+ 
+### The sequence
+ 
+1. **The app starts login.** `signInWithOAuth` sends the browser to Supabase, and Supabase redirects to Google. The request carries your Client ID and asks for `openid`, `email` and `profile`.
+2. **The user approves** on Google's consent screen.
+3. **Google redirects to Supabase's callback URL**, `https://<PROJECT_REF>.supabase.co/auth/v1/callback`, with a short-lived, one-time `code`. The code contains no user data.
+4. **Supabase's server exchanges the code with Google**, sending the code plus your **Client ID and Client Secret**. Google returns tokens, including an ID token that contains the user's identity.
+5. **Supabase reads the profile** from those tokens: Google user id, email, whether the email is verified, name and picture.
+6. **Supabase saves the user** in two tables of the private `auth` schema:
+   - `auth.users` holds the user's `id` (a UUID), `email` and `raw_user_meta_data`. That JSON contains `full_name`, `avatar_url` and similar fields.
+   - `auth.identities` links that user to the Google account.
+7. **Supabase issues a session**, which is a JWT plus a refresh token, and redirects back to your `redirectTo` URL. `supabase_flutter` stores the session in the browser and fires `onAuthStateChange`.
+The Client Secret is used in step 4. That step must happen on a server, so the secret belongs only in the Supabase dashboard, never in browser or Flutter code.
+ 
+### First login vs. later logins
+ 
+- **First login:** a new row is created in `auth.users`, with a new UUID.
+- **Later logins:** Supabase finds the existing user and signs them in with the same `id`. The profile fields are typically refreshed, so a changed Google photo shows up on the next login.
+This matters for Focus Hub because `User_id` in `focus_hub` is that UUID. It is how Row Level Security ties tasks to a person.
 
 ## Part A: Google Cloud Console
 

@@ -62,33 +62,29 @@ with check ( (select auth.uid()) = "User_id" );
 - Even if with RLS on and no policy, <strong>nobody gets any rows</strong>. That is the safe default.
 
 <p><strong>Test it:</strong> in the dashboard, open the Table Editor, we can see the table and one RLS policy.</p>
-<h2>4. Realtime</h2>
-<p>The app listens for INSERT / UPDATE / DELETE with <code>onPostgresChanges</code>. Two settings are required:</p>
-<pre><code class="language-sql">-- 1. Publish the table's changes over the websocket
-alter publication supabase_realtime add table public.focus_hub;
 
--- 2. Include the full old row in DELETE events
+<h2>For realtime update</h2>
+<p>The app listens for INSERT / UPDATE / DELETE action with a build-in function <code>onPostgresChanges</code>. Two settings are required, so again open the SQL editor</p>
+
+<pre><code class="language-sql">
+alter publication supabase_realtime add table public.focus_hub;
 alter table public.focus_hub replica identity full;
 </code></pre>
-<p>You can also toggle the first one in <strong>Database → Publications → supabase_realtime</strong>.</p>
+
+<p>You can also toggle the first one in <strong>Database → Publications → supabase_realtime</strong>. The second line can't be toggle in the UI, so run it in SQL. Without it, DELETE events arrive without the full old row, which can break the delete handling in task_view.dart.</p>
+
 <p><strong>Known limits:</strong></p>
 <ul>
 <li>DELETE events cannot be filtered by column. The <code>User_id</code> filter in the app applies to INSERT/UPDATE only, so a DELETE payload may arrive for other users' rows. UUIDs are unguessable, so this leaks nothing useful, but the app should handle a <code>Task_id</code> it does not have locally.</li>
 <li>In a DELETE payload the new record is empty. Read <code>oldRecord['Task_id']</code> directly. Do not call <code>fromSupabaseMap</code> on it, because <code>DateTime.parse(null)</code> throws.</li>
 </ul>
-<h2>5. Timestamps and time zones</h2>
+
+<h2>Timestamps and time zones</h2>
+
 <p><code>TaskModel</code> currently sends <code>DateTime.now().toIso8601String()</code>. For a local time this has <strong>no <code>Z</code> / offset</strong>, and Postgres reads it as UTC. Users in other time zones then get shifted values, and the <code>updatedAt.isAfter(...)</code> conflict check in <code>pullTasksFromSupabase</code> compares unlike things.</p>
 <p>Recommended fix in <code>task_model.dart</code>:</p>
 <pre><code class="language-dart">'Created_date': createdAt.toUtc().toIso8601String(),
 'Updated_at':   updatedAt.toUtc().toIso8601String(),
 </code></pre>
 <p>and when reading, convert back with <code>DateTime.parse(row['Updated_at']).toLocal()</code>. Keep <code>Deadline</code> as a plain local date, because it is a calendar day, not an instant.</p>
-<h2>6. Quick verification checklist</h2>
-<ul>
-<li>[ ] Table <code>focus_hub</code> exists with the exact column names</li>
-<li>[ ] RLS is <strong>enabled</strong> and four policies exist</li>
-<li>[ ] Table is in the <code>supabase_realtime</code> publication</li>
-<li>[ ] <code>replica identity full</code> is set</li>
-<li>[ ] You can insert a row from the app while logged in and see it in the Table Editor</li>
-<li>[ ] A second browser tab shows the change without reloading</li>
-</ul></body></html>
+</body></html>

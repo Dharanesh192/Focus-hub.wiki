@@ -6,7 +6,7 @@
 
 > **Key naming:** Supabase is moving from the legacy `anon` JWT key to the new `sb_publishable_...` key. Both are **public client keys**. The **secret / `service_role` key must never go into the Flutter app or the repo.**
 
-<h2>2. Create the table</h2>
+<h2>Create the table</h2>
 <p>Open <strong>SQL Editor → New query</strong>, paste, and run.</p>
 <p>The column names must match <code>TaskModel.toSupabaseMap()</code> exactly with the code, including the capital letters. Postgres folds unquoted names to lowercase, so the quotes are required.</p>
 <pre><code class="language-sql">create table public.focus_hub (

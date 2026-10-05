@@ -2,7 +2,7 @@
 
 A task card shows the important information about a task in one place.
 
-![Example task](https://github.com/Dharanesh192/Focus-hub/blob/main/Wiki%20image/Task%20for%20example.png)
+![Example task](https://github.com/Dharanesh192/Focus-hub/blob/main/Wiki%20image/Example%20tasks.png)
 
 ## Category
 

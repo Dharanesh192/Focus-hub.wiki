@@ -25,7 +25,7 @@ The **(⋮)** menu contains additional actions for the task. you can use it to p
 -   Edit the task
 -   Delete the task
 
-## Color changes in (Border, complete mark and Deadline)
+## Color changes in (Border, complete circle and Deadline)
 
 The color changes in this is the important feature that provides a visual indication of the task's state about its **deadline**.
 
@@ -33,6 +33,3 @@ The color changes in this is the important feature that provides a visual indica
 - **Orange border** indicates the task has **four or fewer days** till the deadline
 - **Red border** indicates that deadline is **today/passed**.
 - **Grey border** indicates the task has **no deadline**
-
-> The border color should not be confused with the completion status.
-> The completion circle is what indicates whether the task is completed.

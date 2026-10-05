@@ -1,5 +1,7 @@
 # Focus Hub -- Task Card Guide
 
+![alt](https://github.com/Dharanesh192/Focus-hub/blob/main/Wiki%20image/Example%20task.png)
+
 A task card shows the important information about a task in one place.
 It helps you quickly understand the task and manage it without opening
 the task details.

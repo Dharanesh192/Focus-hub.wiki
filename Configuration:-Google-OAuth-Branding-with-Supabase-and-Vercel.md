@@ -2,7 +2,9 @@ This document outlines the architecture, configuration requirements, and trouble
 
 ---
 
-## 1. Overview of the Problem
+<img src="https://github.com/Dharanesh192/Focus-hub/blob/main/Wiki%20image/Branding%20image" width="400" alt="Branding page">
+
+## Overview of the Problem
 
 When configuring the **OAuth Consent Screen** (Branding section) in Google Cloud Console, developers often observe two related behaviors:
 
@@ -14,9 +16,7 @@ This document clarifies why both domains exist in the setup and why public hosti
 
 ---
 
-## 2. Why the Supabase URL Appears in Google Cloud
-
-### The OAuth 2.0 Redirection Flow
+## Why the Supabase URL Appears in Google Cloud
 
 Supabase manages user authentication, session tokens, and provider redirects. When a user clicks **"Sign in with Google"**, the flow operates as follows:
 
@@ -47,7 +47,7 @@ Supabase manages user authentication, session tokens, and provider redirects. Wh
 
 ---
 
-## 3. Why `*.vercel.app` Fails Branding Verification
+## Why `*.vercel.app` Fails Branding Verification
 
 ### Public Suffix List (PSL) Restrictions
 
@@ -57,7 +57,7 @@ Supabase manages user authentication, session tokens, and provider redirects. Wh
 
 ---
 
-## 4. Resolution Strategies
+## Solutions for this
 
 ### Strategy A: Testing Mode (Development / Academic / Internal Use)
 

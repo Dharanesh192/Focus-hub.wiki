@@ -8,3 +8,13 @@ Focus Hub is an offline-first task manager built with **Flutter Web (PWA)**, **S
 - A Google account with access to [Google Cloud Console](https://console.cloud.google.com)
 - Flutter SDK installed, and the repo cloned
 - Your deployed URL (for example the Vercel URL) and `http://localhost:<port>` for local testing
+
+## Documentation
+
+- [Prerequisites](Prerequisites)
+- [Google OAuth Branding](Configuration-Google-OAuth-Branding)
+- [Connect the Flutter App](Connect-the-Flutter-App)
+- [Google Authentication](Setting-up-the-Google-Authentication)
+- [Supabase Database Setup](Supabase-Database-Setup)
+- [Troubleshooting](Troubleshooting)
+- [User Guide for the Task Card](User-Guild-for-the-task-card)
